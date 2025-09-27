@@ -1,0 +1,345 @@
+{
+  "info": {
+    "name": "ParkingVN API - Complete Collection",
+    "description": "Comprehensive API collection for ParkingVN mobile parking system testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "userToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "providerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "lotId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reservationId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🏥 Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.test('User registration successful', () => {",
+                  "        pm.expect(pm.response.json()).to.have.property('message');",
+                  "        pm.expect(pm.response.json()).to.have.property('otpCode');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"+84987654321\",\n  \"role\": \"user\",\n  \"name\": \"Test User\",\n  \"preferredLanguage\": \"vi\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('userToken', response.accessToken);",
+                  "    pm.test('Login successful', () => {",
+                  "        pm.expect(response).to.have.property('accessToken');",
+                  "        pm.expect(response).to.have.property('user');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"+84987654321\",\n  \"otpCode\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login Provider",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('providerToken', response.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"+84901234567\",\n  \"otpCode\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔍 Parking Discovery",
+      "item": [
+        {
+          "name": "Find Nearby Lots",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Nearby lots found', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    const lots = pm.response.json();",
+                  "    pm.expect(lots).to.be.an('array');",
+                  "    if (lots.length > 0) {",
+                  "        pm.collectionVariables.set('lotId', lots[0]._id || lots[0].id);",
+                  "        pm.expect(lots[0]).to.have.property('availability');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lots/nearby?lat=10.7756&lng=106.7017&radius=5000",
+              "host": ["{{baseUrl}}"],
+              "path": ["lots", "nearby"],
+              "query": [
+                {"key": "lat", "value": "10.7756"},
+                {"key": "lng", "value": "106.7017"},
+                {"key": "radius", "value": "5000"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Lot Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lots/{{lotId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["lots", "{{lotId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Parking Grid",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lots/{{lotId}}/spots",
+              "host": ["{{baseUrl}}"],
+              "path": ["lots", "{{lotId}}", "spots"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏢 Provider Management",
+      "item": [
+        {
+          "name": "Create Parking Lot",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('lotId', response._id || response.id);",
+                  "    pm.test('Lot created successfully', () => {",
+                  "        pm.expect(response).to.have.property('name');",
+                  "        pm.expect(response).to.have.property('layout');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{providerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Test Parking\",\n  \"description\": \"Created via Postman\",\n  \"lat\": 10.7756,\n  \"lng\": 106.7017,\n  \"address\": {\n    \"street\": \"123 Test Street\",\n    \"district\": \"District 1\",\n    \"city\": \"Ho Chi Minh City\"\n  },\n  \"pricing\": {\n    \"hourlyRate\": 15000,\n    \"reservationFee\": 25000\n  },\n  \"layout\": {\n    \"rows\": [\"A\", \"B\", \"C\"],\n    \"columns\": 5\n  },\n  \"operatingHours\": {\n    \"open\": \"06:00\",\n    \"close\": \"22:00\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/provider/lots",
+              "host": ["{{baseUrl}}"],
+              "path": ["provider", "lots"]
+            }
+          }
+        },
+        {
+          "name": "Update Spot Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{providerToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"occupied\",\n  \"occupancyType\": \"walk-in\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/provider/lots/{{lotId}}/spots/A1",
+              "host": ["{{baseUrl}}"],
+              "path": ["provider", "lots", "{{lotId}}", "spots", "A1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🎫 Reservations",
+      "item": [
+        {
+          "name": "Create Reservation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('reservationId', response._id || response.id);",
+                  "    pm.test('Reservation created', () => {",
+                  "        pm.expect(response).to.have.property('spotName');",
+                  "        pm.expect(response).to.have.property('status', 'active');",
+                  "        pm.expect(response).to.have.property('pricing');",
+                  "    });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Set start time to 1 minute from now",
+                  "const futureTime = new Date(Date.now() + 60 * 1000);",
+                  "pm.variables.set('startTime', futureTime.toISOString());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{userToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lotId\": \"{{lotId}}\",\n  \"spotName\": \"B3\",\n  \"duration\": 120,\n  \"startTime\": \"{{startTime}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/reservations",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservations"]
+            }
+          }
+        },
+        {
+          "name": "Get My Reservations",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{userToken}}"}],
+            "url": {
+              "raw": "{{baseUrl}}/reservations",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservations"]
+            }
+          }
+        },
+        {
+          "name": "Check In",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{userToken}}"}],
+            "url": {
+              "raw": "{{baseUrl}}/reservations/{{reservationId}}/checkin",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservations", "{{reservationId}}", "checkin"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,50 +1,69 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: template → 1.0.0 (Initial constitution for ParkingVN)
+Added sections: Purpose, Core Values, Data Ownership, Role Boundaries, Transparency, Geolocation Policy, Enforcement
+Templates status: ✅ No updates needed (constitution references generic)
+Follow-up TODOs: None
+-->
+
+# ParkingVN Constitution
+
+## Purpose
+Enable real-time, transparent access to parking availability in Vietnam to reduce traffic congestion and driver frustration.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Privacy Protection (NON-NEGOTIABLE)
+User location is used only for immediate parking search and never sold or stored long-term without consent. All location data processing MUST comply with Vietnam's Personal Data Protection regulations. Real-time coordinates are discarded after search completion unless an active reservation requires them.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Provider Autonomy
+Slot Providers have full control over their lot layout, pricing, and operations. The platform MUST NOT override provider settings, pricing decisions, or operational policies. Providers retain ownership of all data about their lots including layout, pricing, and spot status.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Data Accuracy
+Occupancy status MUST reflect real-world conditions. False availability reporting is a constitutional violation requiring immediate correction. All spot status updates must be verified and displayed in real-time to prevent user frustration and maintain system trust.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Equal Access & Fairness
+All users see identical pricing and availability for any given spot at any given time. No preferential treatment, hidden pricing, or availability manipulation is permitted. The platform ensures equal access to parking information regardless of user demographics or device type.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Regulatory Compliance
+Strict adherence to Vietnam's Cybersecurity Law (2018) and Personal Data Protection regulations. All features MUST be designed with compliance as a primary constraint, not an afterthought. Legal requirements supersede feature convenience.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Data Ownership & Boundaries
+**Users**: Own their reservation history, profile data, and preference settings. May request data export or deletion at any time.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Providers**: Own all operational data including lot layouts, pricing structures, spot status, and revenue information. Platform access is read-only for display purposes.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Platform**: Owns system metadata (logs, aggregated analytics, performance metrics) but not personal or operational data. All analytics must be anonymized and aggregated.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Role Boundaries & Permissions
+**User Role**: May view lots near their location, reserve available spots, and manage their reservations. Cannot access provider operational data or other users' information.
+
+**Provider Role**: May create and edit only their own lots, define grid layouts, update spot status, and set pricing. Cannot access user personal data beyond reservation details for their lots.
+
+**Admin Role**: May verify providers, remove fraudulent lots, and monitor system health. May NOT alter pricing, modify reservations, or access detailed user/provider operational data without explicit consent.
+
+## Transparency Requirements
+All parking lots MUST display: price per hour, reservation fees, distance from user, and real-time availability count (e.g., "3/15 spots free").
+
+Individual parking spots MUST show: spot identifier (e.g., A1), current status (free/occupied/reserved), and reservation end time if applicable.
+
+No hidden fees, surge pricing, or availability manipulation is permitted.
+
+## Geolocation Policy
+Real-time location access is requested only when users initiate parking searches. Location coordinates are immediately discarded after search completion unless required for active reservation management. Background location tracking is prohibited.
+
+## Enforcement & Violations
+Constitutional violations include: fake availability reporting, hidden fees, unauthorized data usage, or role boundary violations.
+
+Enforcement actions: Provider warnings → temporary suspension → permanent removal for repeated violations.
+
+All enforcement actions must be documented with clear violation descriptions and remediation requirements.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution supersedes all feature requirements, technical decisions, and operational policies. Any conflicts between features and constitutional principles MUST be resolved in favor of constitutional compliance.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Amendments require: documented rationale, compliance impact assessment, and stakeholder approval process. Emergency amendments for legal compliance may be implemented immediately with retroactive documentation.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+All development artifacts (specifications, plans, tasks) must include explicit constitution compliance verification.
+
+**Version**: 1.0.0 | **Ratified**: 2025-01-27 | **Last Amended**: 2025-01-27
